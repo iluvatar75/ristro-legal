@@ -6,7 +6,7 @@
 <title>Ristro – Politique de confidentialité / Privacy Policy</title>
 <meta name="description" content="Politique de confidentialité et contact de l'application Ristro. Privacy policy and contact for the Ristro app.">
 <style>
-  :root { --bg:#fbf7f0; --card:#fff; --ink:#2b2118; --muted:#6b5b4d; --accent:#b5531b; --line:#e8dccb; }
+  :root { --bg:#fbf7f0; --card:#fff; --ink:#2b2118; --muted:#6b5b4d; --accent:#9a3e0d; --line:#e8dccb; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1c1712; --card:#26201a; --ink:#f1e8dc; --muted:#b9a895; --accent:#e8894f; --line:#3a3027; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.6; }
@@ -23,6 +23,7 @@
   a { color: var(--accent); }
   footer { text-align:center; color: var(--muted); font-size: .9rem; margin-top: 28px; }
   html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -39,19 +40,20 @@
 <p>Ristro est une application Android de briefing d'actualité éditée par Aurélien Mallet. Elle ne nécessite <strong>aucun compte</strong>, ne contient <strong>aucune publicité</strong> et n'intègre <strong>aucun outil de mesure d'audience, de suivi ou de rapport de plantage</strong>. L'éditeur de Ristro n'exploite aucun serveur et ne reçoit, ne collecte et ne conserve aucune donnée personnelle des utilisateurs.</p>
 
 <h2>2. Données stockées sur votre appareil</h2>
-<p>Vos réglages, thèmes, sources, articles, résumés, états « lu » et favoris sont enregistrés uniquement sur votre téléphone. Les clés d'API d'intelligence artificielle que vous saisissez (par exemple OpenRouter, Mistral, Google Gemini, Anthropic, OpenAI, Groq, xAI, DeepSeek ou un serveur Ollama) et le mot de passe de votre serveur de synchronisation sont chiffrés sur l'appareil (Android Keystore, AES-256-GCM) et exclus des sauvegardes automatiques Android. Un journal de diagnostic et le dernier rapport de plantage restent également sur l'appareil, avec les secrets masqués.</p>
+<p>Vos réglages, thèmes, sources, articles, résumés, états « lu » et favoris sont enregistrés uniquement sur votre téléphone. Les clés d'API d'intelligence artificielle que vous saisissez (par exemple OpenRouter, Mistral, Google Gemini, Anthropic, OpenAI, Groq, xAI, DeepSeek ou un serveur Ollama) et le mot de passe de votre serveur de synchronisation sont chiffrés sur l'appareil (Android Keystore, AES-256-GCM) et exclus des sauvegardes automatiques Android. Si le chiffrement Android Keystore est indisponible, une nouvelle clé reste uniquement en mémoire pendant la session et n'est pas enregistrée sur l'appareil. L'apprentissage qui masque les messages répétés des sites conserve localement des empreintes de paragraphes et les noms des sites ; vous pouvez le réinitialiser dans les réglages. Un journal de diagnostic et le dernier rapport de plantage restent également sur l'appareil, avec les secrets masqués. La sauvegarde automatique Android et le transfert vers un nouvel appareil peuvent conserver une partie des réglages et des données, selon les réglages Android de l'utilisateur.</p>
 
 <h2>3. Connexions réseau</h2>
 <p>Ristro se connecte directement, depuis votre téléphone et en HTTPS, aux services suivants. Comme pour toute connexion Internet, ces services voient l'adresse IP de votre appareil et peuvent la traiter selon leur propre politique de confidentialité.</p>
 <table>
 <tr><th>Destinataire</th><th>Quand</th><th>Données transmises</th></tr>
-<tr><td>Éditeurs de presse et flux RSS (dont Google News)</td><td>À chaque actualisation des sources, et lors de l'ouverture d'un article</td><td>Requête du flux ou de la page, adresse IP, type de navigateur (User-Agent). Pour Google News, l'application envoie un cookie technique indiquant que le choix de consentement a déjà été fait, afin d'éviter la page de consentement.</td></tr>
-<tr><td>Google Traduction (translate.googleapis.com)</td><td>Si vous activez la traduction des articles</td><td>Le texte à traduire et la langue cible</td></tr>
-<tr><td>Fournisseur d'IA que vous avez choisi (Google Gemini, Anthropic, Mistral, OpenAI, OpenRouter, Groq, xAI, DeepSeek, Ollama ou autre serveur compatible)</td><td>Uniquement si vous configurez une clé ou un serveur d'IA et utilisez les résumés, questions ou la création de thèmes par IA ; la voix Gemini, si vous la choisissez, reçoit le texte à lire</td><td>Titres et textes d'articles, résumés, vos questions, votre clé d'API</td></tr>
+<tr><td>Éditeurs de presse et flux RSS (dont Google News)</td><td>À chaque actualisation des sources, et lors de l'ouverture d'un article</td><td>Requête du flux ou de la page, adresse IP, type de navigateur (User-Agent).</td></tr>
+<tr><td>Google Traduction (translate.googleapis.com)</td><td>Si la traduction des articles est activée, après votre accord</td><td>Le texte à traduire et la langue cible</td></tr>
+<tr><td>Fournisseur d'IA que vous avez choisi (Google Gemini, Anthropic, Mistral, OpenAI, OpenRouter, Groq, xAI, DeepSeek, Ollama ou autre serveur compatible)</td><td>Uniquement si vous configurez une clé ou un serveur d'IA et utilisez les résumés, questions ou la création de thèmes par IA ; la voix Gemini, si vous la choisissez, reçoit le texte à lire</td><td>Titres et textes d'articles, instructions (prompts), résumés, vos questions, texte à lire à voix haute, votre clé d'API</td></tr>
 <tr><td>Votre propre serveur RSS (FreshRSS, Miniflux ou autre serveur compatible avec l'API Google Reader)</td><td>Uniquement si vous le configurez</td><td>Vos identifiants de synchronisation, la liste de vos sources, les états lu / favori</td></tr>
 </table>
+<p>Avant le premier envoi de contenu à chaque fournisseur d'IA et à Google Traduction, Ristro affiche une demande d'accord distincte. Cet envoi repose sur votre consentement (article 6.1.a du RGPD), que vous pouvez retirer à tout moment dans Réglages &gt; Données. Le texte des articles et les instructions sont envoyés directement avec votre propre clé API au fournisseur choisi. La préparation anticipée de la voix Gemini utilise ce même accord. Si vous refusez, le contenu n'est pas transmis à ce service. Ces fournisseurs peuvent traiter les données hors de l'Union européenne selon leurs propres conditions.</p>
 <p>Sans clé d'IA, les résumés sont calculés sur le téléphone. Les connexions publiques utilisent HTTPS. Le HTTP non chiffré n'est autorisé que pour un serveur situé sur votre réseau local (par exemple Ollama ou un NAS), désigné par un nom local.</p>
-<p>Lorsque vous affichez la page web d'origine d'un article dans Ristro, cette page et les services tiers qu'elle contient (mesure d'audience, cookies, etc.) sont chargés comme dans un navigateur et soumis à la politique de l'éditeur concerné.</p>
+<p>Lorsque vous affichez la page web d'origine d'un article dans Ristro, ou lorsque Ristro charge cette page pour en extraire le texte, cette page est chargée selon la politique de l'éditeur concerné. La vue web bloque par défaut les cookies tiers. Les serveurs d'images reçoivent votre adresse IP lorsque Ristro télécharge une image d'article. Ristro ne stocke que les données nécessaires aux fonctions que vous utilisez et n'intègre aucun traceur.</p>
 
 <h2>4. Permissions</h2>
 <ul>
@@ -69,7 +71,7 @@
 <p>La fonction de retour ouvre votre application de messagerie avec un rapport pré-rempli (version de l'application, langue, adresse de l'article concerné, extrait de diagnostic expurgé des secrets). Rien n'est envoyé tant que vous ne l'envoyez pas vous-même. Si vous nous écrivez, nous utilisons votre adresse e-mail et votre message uniquement pour vous répondre.</p>
 
 <h2>7. Conservation et suppression</h2>
-<p>Toutes les données de Ristro étant stockées sur votre appareil, vous pouvez les supprimer à tout moment en effaçant les données de l'application dans les réglages Android ou en désinstallant Ristro. L'éditeur ne détient aucune copie.</p>
+<p>Dans Réglages &gt; Données, <strong>Exporter mes données</strong> enregistre une copie JSON de vos données locales, sans clés API ni mots de passe. <strong>Supprimer toutes mes données</strong>, après confirmation, efface toutes les données de Ristro sur l'appareil : articles, réglages, clés API, caches, consentements, cookies de la vue web et apprentissage des sites. Vous pouvez aussi effacer les données dans les réglages Android ou désinstaller Ristro. L'éditeur ne détient aucune copie. Les fichiers que vous avez exportés, les sauvegardes Android existantes et les données déjà transmises à des services tiers doivent être supprimés séparément.</p>
 
 <h2>8. Enfants</h2>
 <p>Ristro est une application d'actualité destinée à un public général et n'est pas conçue spécifiquement pour les enfants. Elle ne collecte aucune donnée auprès d'eux.</p>
@@ -93,19 +95,20 @@ E-mail : <a href="mailto:ristro.contact@gmail.com">ristro.contact@gmail.com</a><
 <p>Ristro is an Android news-briefing app published by Aurélien Mallet. It requires <strong>no account</strong>, contains <strong>no ads</strong> and includes <strong>no analytics, tracking or crash-reporting tools</strong>. The publisher of Ristro operates no server and does not receive, collect or store any personal data from users.</p>
 
 <h2>2. Data stored on your device</h2>
-<p>Your settings, themes, sources, articles, summaries, read states and favourites are stored only on your phone. AI API keys you enter (for example OpenRouter, Mistral, Google Gemini, Anthropic, OpenAI, Groq, xAI, DeepSeek or an Ollama server) and your sync server password are encrypted on the device (Android Keystore, AES-256-GCM) and excluded from Android automatic backups. A diagnostic log and the last crash report also stay on the device, with secrets redacted.</p>
+<p>Your settings, themes, sources, articles, summaries, read states and favourites are stored only on your phone. AI API keys you enter (for example OpenRouter, Mistral, Google Gemini, Anthropic, OpenAI, Groq, xAI, DeepSeek or an Ollama server) and your sync server password are encrypted on the device (Android Keystore, AES-256-GCM) and excluded from Android automatic backups. A diagnostic log and the last crash report also stay on the device, with secrets redacted. If Android Keystore encryption is unavailable, a new key is kept only in memory for the session and is not saved on the device. To hide repeated website messages, Ristro locally stores paragraph fingerprints and website names; you can reset this in settings. Android automatic backup and transfer to a new device may retain some settings and data, depending on your Android settings.</p>
 
 <h2>3. Network connections</h2>
 <p>Ristro connects directly from your phone, over HTTPS, to the following services. As with any Internet connection, these services see your device's IP address and may process it under their own privacy policy.</p>
 <table>
 <tr><th>Recipient</th><th>When</th><th>Data sent</th></tr>
-<tr><td>News publishers and RSS feeds (including Google News)</td><td>Each time sources are refreshed, and when an article is opened</td><td>The feed or page request, IP address, browser type (User-Agent). For Google News, the app sends a technical cookie indicating that the consent choice has already been made, to skip the consent page.</td></tr>
-<tr><td>Google Translate (translate.googleapis.com)</td><td>If you enable article translation</td><td>The text to translate and the target language</td></tr>
-<tr><td>The AI provider you chose (Google Gemini, Anthropic, Mistral, OpenAI, OpenRouter, Groq, xAI, DeepSeek, Ollama or another compatible server)</td><td>Only if you configure an AI key or server and use AI summaries, questions or AI theme creation; the Gemini voice, if selected, receives the text to read aloud</td><td>Article titles and text, summaries, your questions, your API key</td></tr>
+<tr><td>News publishers and RSS feeds (including Google News)</td><td>Each time sources are refreshed, and when an article is opened</td><td>The feed or page request, IP address, browser type (User-Agent).</td></tr>
+<tr><td>Google Translate (translate.googleapis.com)</td><td>If article translation is enabled, after you agree</td><td>The text to translate and the target language</td></tr>
+<tr><td>The AI provider you chose (Google Gemini, Anthropic, Mistral, OpenAI, OpenRouter, Groq, xAI, DeepSeek, Ollama or another compatible server)</td><td>Only if you configure an AI key or server and use AI summaries, questions or AI theme creation; the Gemini voice, if selected, receives the text to read aloud</td><td>Article titles and text, prompts, summaries, your questions, text to read aloud, your API key</td></tr>
 <tr><td>Your own RSS server (FreshRSS, Miniflux or another server compatible with the Google Reader API)</td><td>Only if you configure it</td><td>Your sync credentials, your list of sources, read / favourite states</td></tr>
 </table>
+<p>Before the first content transfer to each AI provider and to Google Translate, Ristro asks for separate permission. This transfer is based on your consent (GDPR Article 6(1)(a)), which you can withdraw at any time in Settings &gt; Data. Article text and prompts are sent directly, with your own API key, to the provider you chose. Preparing the Gemini voice in advance uses the same permission. If you refuse, the content is not sent to that service. These providers may process data outside the European Union under their own terms.</p>
 <p>Without an AI key, summaries are computed on the phone. Public connections use HTTPS. Unencrypted HTTP is only allowed for a server on your local network (for example Ollama or a NAS) addressed by a local hostname.</p>
-<p>When you view an article's original web page inside Ristro, that page and any third-party services it contains (analytics, cookies, etc.) are loaded as in a browser and are subject to that publisher's policy.</p>
+<p>When you view an article's original web page inside Ristro, or when Ristro loads that page to extract its text, the page is loaded under that publisher's policy. The web view blocks third-party cookies by default. Image servers receive your IP address when Ristro downloads an article image. Ristro stores only data needed for the features you use and includes no trackers.</p>
 
 <h2>4. Permissions</h2>
 <ul>
@@ -123,7 +126,7 @@ E-mail : <a href="mailto:ristro.contact@gmail.com">ristro.contact@gmail.com</a><
 <p>The feedback feature opens your email app with a pre-filled report (app version, language, URL of the article concerned, diagnostic excerpt with secrets removed). Nothing is sent unless you send it yourself. If you write to us, we use your email address and message only to reply to you.</p>
 
 <h2>7. Retention and deletion</h2>
-<p>Since all Ristro data is stored on your device, you can delete it at any time by clearing the app's data in Android settings or by uninstalling Ristro. The publisher holds no copy.</p>
+<p>In Settings &gt; Data, <strong>Export my data</strong> saves a JSON copy of your local data, excluding API keys and passwords. <strong>Delete all my data</strong>, after confirmation, erases all Ristro data on the device: articles, settings, API keys, caches, permissions, web view cookies and learned website data. You can also clear the data in Android settings or uninstall Ristro. The publisher holds no copy. Files you exported, existing Android backups and data already sent to third-party services must be deleted separately.</p>
 
 <h2>8. Children</h2>
 <p>Ristro is a news app for a general audience and is not specifically designed for children. It does not collect any data from them.</p>
